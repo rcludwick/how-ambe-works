@@ -36,7 +36,7 @@ ID_ATTR_RE = re.compile(r'\bid="(?P<id>fig-[^"]+)"')
 ANIM_ATTR_RE = re.compile(r'\bdata-anim="[^"]+"')
 FIG_NUM_ATTR_RE = re.compile(r'\bdata-fig-num="[^"]*"')
 STATIC_TITLE_RE = re.compile(
-    r'(<figure\b[^>]*\bid="(?P<id>fig-[^"]+)"[^>]*>.*?<p\b[^>]*\bclass="anim-figure__title"[^>]*\bdata-fig-num=")([^"]*)(")',
+    r'(<(?:div|figure)\b[^>]*\bid="(?P<id>fig-[^"]+)"[^>]*>\s*<div\b[^>]*\bclass="anim-figure__head"[^>]*>\s*<p\b[^>]*\bclass="anim-figure__title"[^>]*\bdata-fig-num=")([^"]*)(")',
     re.DOTALL,
 )
 LINK_RE = re.compile(
@@ -71,7 +71,7 @@ def nav_order() -> list[Path]:
 
 def is_figure_host(tag: str, attrs: str) -> bool:
     if tag == "div":
-        return bool(ANIM_ATTR_RE.search(attrs))
+        return bool(ANIM_ATTR_RE.search(attrs) or FIG_NUM_ATTR_RE.search(attrs))
     if tag == "figure":
         return bool(FIG_NUM_ATTR_RE.search(attrs))
     return False

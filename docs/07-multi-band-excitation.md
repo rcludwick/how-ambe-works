@@ -120,7 +120,7 @@ bands are simultaneously generated from shaped noise.
 
 <!-- slot: harmonics -->
 
-Before looking at how the eight bands are assembled, use [**Figure 15**](#fig-harmonics)
+Before looking at how the eight bands are assembled, use [**Figure 17**](#fig-harmonics)
 to see how pitch controls the harmonic comb. Drag the *Fundamental frequency*
 slider from a deep voice at 60 Hz to a high voice at 400 Hz and watch how many
 harmonic peaks fit under the codec's 3.7 kHz cutoff. The count is 27 at the
@@ -129,7 +129,7 @@ across the full range. Press *3D* to stack the combs for every pitch from 60 to 
 with a staircase on the right wall counting how many amplitudes (<i>L</i>) fit
 below 3.7 kHz at each pitch:
 
-<div data-fig-num="Figure 15" id="fig-harmonics" data-anim="harmonics" data-title="Harmonic comb spacing and pitch" data-caption="How many harmonics fit under the 3.7 kHz cutoff at each pitch, for a deep voice and a high one." markdown="1">
+<div data-fig-num="Figure 17" id="fig-harmonics" data-anim="harmonics" data-title="Harmonic comb spacing and pitch" data-caption="How many harmonics fit under the 3.7 kHz cutoff at each pitch, for a deep voice and a high one." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/harmonics.png" width="1280" height="720" loading="lazy"
        alt="A harmonic comb at the male recording's median pitch, 132.2 Hz, with 27 harmonics under the cutoff at 3.7 kHz, drawn over the female recording's median pitch, 174.8 Hz, with 21.">
@@ -190,14 +190,14 @@ once. Those include a vowel with a breathy top end, a voiced consonant like
 
 <!-- slot: voicing -->
 
-In [**Figure 16**](#fig-voicing), you can compare *One switch* against **Eight
+In [**Figure 18**](#fig-voicing), you can compare *One switch* against **Eight
 bands**. *One switch* uses a single voicing switch for the whole frame. The
 figure tries both on a vowel, a [fricative](18-glossary.md#fricative), and
 a mixed frame from a hardware AMBE-3000 round trip. Press *Whole clip (3D)* to see the voicing strength of
 all eight 500 Hz bands across the whole sentence, drawn as ridges cut by the
 voicing threshold plane:
 
-<div data-fig-num="Figure 16" id="fig-voicing" data-anim="voicing" data-clips="lr-b,lr-c,lj-c" data-title="Single-switch and 8-band voicing on real speech" data-caption="One 20 ms frame of a vowel, a hiss or a mix, coded with one voicing switch or with eight." markdown="1">
+<div data-fig-num="Figure 18" id="fig-voicing" data-anim="voicing" data-clips="lr-b,lr-c,lj-c" data-title="Single-switch and 8-band voicing on real speech" data-caption="One 20 ms frame of a vowel, a hiss or a mix, coded with one voicing switch or with eight." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/voicing.png" width="1280" height="720" loading="lazy"
        alt="Eight ridge lines over a whole sentence, one per 500 Hz band, each showing how periodic that band is over time, cut by a flat plane at 0.55. Where a ridge rises through the plane it is teal, below it amber, and the floor under it is the same map, hatched where a band is below the plane. One frame from the middle of a word is a thick line across the eight ridges: its three lowest bands rise above the plane and the five above them do not, marked where the plane cuts the frame: threshold 0.55, 3 of 8 bands above.">

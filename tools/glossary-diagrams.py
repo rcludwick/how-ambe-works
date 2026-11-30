@@ -821,6 +821,71 @@ def frame_seam():
     )
 
 
+def hypotenuse_length():
+    # Right triangle inside a radius-80 circle: sine sum = 64, cosine sum = 48, hypotenuse = 80.
+    cx, cy, r = 220.0, 148.0, 92.0
+    ang = math.atan2(48.0, 64.0)  # 36.87 deg
+    px = cx + r * math.cos(ang)
+    py = cy - r * math.sin(ang)
+
+    # Second faint point at a steeper angle (125 deg) on the same circle
+    ang2 = math.radians(125.0)
+    px2 = cx + r * math.cos(ang2)
+    py2 = cy - r * math.sin(ang2)
+
+    # Small right-angle square at (px, cy)
+    sq = 11.0
+    right_sq = f"M{px - sq:.1f},{cy:.1f} L{px - sq:.1f},{cy - sq:.1f} L{px:.1f},{cy - sq:.1f}"
+
+    # Angle arc from 0 to ang
+    arc_r = 26.0
+    arc_pts = [
+        (cx + arc_r * math.cos(ang * i / 20), cy - arc_r * math.sin(ang * i / 20))
+        for i in range(21)
+    ]
+
+    # Dashed circle of radius r
+    circ_pts = [
+        (cx + r * math.cos(2 * math.pi * i / 96), cy - r * math.sin(2 * math.pi * i / 96))
+        for i in range(97)
+    ]
+
+    body = [
+        # Axes
+        f'<path class="gd-axis" d="M{cx - r - 24:.1f},{cy:.1f} L{cx + r + 24:.1f},{cy:.1f}"/>',
+        f'<path class="gd-axis" d="M{cx:.1f},{cy + r + 16:.1f} L{cx:.1f},{cy - r - 20:.1f}"/>',
+        # Dashed constant-radius circle
+        f'<path class="gd-dash gd-faint" style="stroke-width:1.5" d="{path(circ_pts)}"/>',
+        # Second faint radius at another phase
+        f'<path class="gd-faint" style="stroke-width:1.5" d="M{cx:.1f},{cy:.1f} L{px2:.1f},{py2:.1f}"/>',
+        f'<circle class="gd-faint" cx="{px2:.1f}" cy="{py2:.1f}" r="3.5" style="fill:var(--ambe-plot-muted);stroke:none"/>',
+        text(px2 - 12, py2 - 6, "same length (80)", "gd-label", "end"),
+        text(px2 - 12, py2 + 12, "at another phase", "gd-label", "end"),
+        # Right triangle legs: horizontal sine sum (gd-a), vertical cosine sum (gd-b)
+        line([(cx, cy), (px, cy)], "gd-a"),
+        line([(px, cy), (px, py)], "gd-b"),
+        f'<path class="gd-mark" d="{right_sq}"/>',
+        # Hypotenuse (gd-c)
+        line([(cx, cy), (px, py)], "gd-c"),
+        f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" style="fill:var(--ambe-cat-3);stroke:none"/>',
+        # Phase angle arc
+        f'<path class="gd-mark" d="{path(arc_pts)}"/>',
+        text(cx + 32, cy - 7, "θ", "gd-label", "start"),
+        # Labels (well spaced, inside 640px width)
+        text((cx + px) / 2, cy + 20, "sine sum = 64", "gd-label gd-label--a", "middle"),
+        text(px + 12, (cy + py) / 2 + 5, "cosine sum = 48", "gd-label gd-label--b", "start"),
+        text(350, 52, "hypotenuse = √(64² + 48²) = 80", "gd-label gd-label--c", "start"),
+        text(350, 72, "stays 80 at every phase", "gd-label", "start"),
+    ]
+    return figure(
+        "hypotenuse-length",
+        "A right triangle inside a dashed circle of radius 80. Its horizontal leg is the sine sum (64), its vertical leg is the cosine sum (48), and its diagonal hypotenuse is 80, the same length at every angle around the circle.",
+        "The sine sum and cosine sum form the two legs of a right triangle. Their hypotenuse √(sine² + cosine²) stays fixed at 80 no matter how the recording's phase turns around the circle.",
+        body,
+        height=270,
+    )
+
+
 DIAGRAMS = {
     "sine-wave": sine_wave,
     "pitch-period": pitch_period,
@@ -833,6 +898,7 @@ DIAGRAMS = {
     "cosine-wave": cosine_wave,
     "sinusoid": sinusoid,
     "phase": phase,
+    "hypotenuse-length": hypotenuse_length,
     "leakage": leakage,
     "window": window,
     "frames": frames,

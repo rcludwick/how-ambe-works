@@ -847,6 +847,19 @@ body {
   text-align: left;
 }
 
+.md-typeset .anim-figure .gloss-diagram {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  max-width: none;
+}
+
+.md-typeset .anim-figure .gloss-diagram figcaption {
+  margin-bottom: var(--ambe-space-3);
+  margin-top: 0;
+  order: -1;
+}
+
 /* Footer and prev/next. */
 .md-footer {
   background-color: var(--ambe-bg);

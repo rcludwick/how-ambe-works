@@ -1,52 +1,37 @@
 # Windows and frames
 
-[Chapter 2](02-fourier-and-the-dft.md) ended on a practical catch. The
-Discrete Fourier Transform is exact, but only when the audio inside a block
-joins smoothly from the end of one copy to the start of the next. Real speech
-almost never lands on a whole number of cycles inside a fixed block. Managing
-that mismatch explains why every AMBE radio slices speech into 20-millisecond
-frames and tapers each block with a window function.
+[Chapter 2](02-fourier-and-the-dft.md) ended on a practical catch.
+The Discrete Fourier Transform is exact only when the audio inside a block joins smoothly from the end of one copy to the start of the next.
+Real speech almost never lands on a whole number of cycles inside a fixed slice.
+Fixing that edge mismatch explains why every AMBE radio chops speech into 20-millisecond frames and fades each slice down at both ends.
 {: .lede }
 
-## Why a vocoder must slice speech into frames
+## Why a vocoder slices speech into frames
 
-Suppose you recorded ten seconds of a radio transmission and ran one giant
-Fourier transform across the entire ten-second recording. The math would work,
-and the resulting spectrum would be almost useless. It would tell you every
-frequency that occurred anywhere during those ten seconds, with no indication
-of *when* each sound happened. Every [vowel](18-glossary.md#vowel), [consonant](18-glossary.md#consonant), and pause would be
-blurred into one static graph.
+Suppose you record ten seconds of a radio transmission and run one giant Fourier transform across the whole clip.
+The math works, yet the result is almost useless.
+It tells you every frequency that appeared somewhere during those ten seconds, with no hint of *when* any sound happened.
+Every [vowel](18-glossary.md#vowel), [consonant](18-glossary.md#consonant), and pause blurs into one static pile.
 
-<!-- Todo: Add 2D graph comparing a single static FFT of a 10-second sentence against animated 20 ms spectral slices tracking the moving mouth -->
+Speech carries meaning because your [vocal tract](18-glossary.md#vocal-folds-and-vocal-tract) never holds still for long.
+To follow a moving voice, a vocoder cuts the audio into short slices called [frames](18-glossary.md#frame-and-analysis-window) and transforms each one in turn.
+At one frame every 20 milliseconds, or 50 frames per second, the sequence of spectra keeps pace with your tongue and jaw.
 
-Speech carries meaning because the [vocal tract](18-glossary.md#vocal-folds-and-vocal-tract) is constantly moving. To track
-a moving voice, a vocoder slices the incoming audio into short blocks called
-[frames](18-glossary.md#frame-and-analysis-window) and transforms each block
-in turn. At one frame every 20 milliseconds, or 50 frames per second, the
-sequence of spectra moves in step with the speaker's tongue and jaw.
-
-Cutting continuous audio into short blocks introduces two physical
-problems. The cut creates edge discontinuities (see [spectral leakage](18-glossary.md#spectral-leakage)),
-and block length forces a tradeoff between time and frequency resolution.
+Slicing continuous audio into short blocks brings two physical problems.
+The sharp cut leaks energy across the spectrum (see [spectral leakage](18-glossary.md#spectral-leakage)), and the block length forces a tradeoff between timing sharpness and frequency sharpness.
 
 ## How a hard cut leaks energy across the spectrum
 
-The simplest way to extract the 160 samples in 20 milliseconds of audio at
-8 kHz is a **rectangular cut**. It keeps the 160 samples inside the block at full
-strength and drops everything outside the block to zero.
+The simplest way to grab 160 samples from 20 milliseconds of 8 kHz audio is a **rectangular cut**.
+It keeps all 160 samples at full strength and drops everything outside the block straight to zero.
 
 <!-- slot: leakage -->
 
-To see what a rectangular cut does to the spectrum, consider a single pure
-cosine tone fed into a 160-sample DFT. If that tone completes an exact
-whole number of cycles inside the 20 ms block, such as 6.00 cycles at
-300 Hz, the spectrum shows a single clean spike at bin 6 and nothing
-anywhere else.
+To see what a hard cut does to a spectrum, feed a single pure cosine tone into a 160-sample DFT.
+If that tone completes an exact whole number of cycles inside the 20 ms block, such as 6.00 cycles at 300 Hz, the spectrum shows one clean spike at bin 6 and nothing anywhere else.
 
-If the speaker's pitch shifts up by just 25 Hz to 325 Hz, the tone completes
-6.50 cycles inside the block. The spectrum explodes with energy spilling across
-all 81 frequency bins, creating a broad skirt of false frequencies from 0 Hz all the
-way to 4,000 Hz.
+Shift the tone up by just 25 Hz to 325 Hz, and it now completes 6.50 cycles inside the block.
+Suddenly energy spills across all 81 frequency bins, painting a broad skirt of phantom frequencies from 0 Hz all the way to 4,000 Hz.
 
 <!-- diagram: leak-spectra -->
 <figure class="gloss-diagram" data-diagram="leak-spectra">
@@ -82,11 +67,9 @@ copies of it end to end.
 
 <!-- slot: leakage -->
 
-That vertical cliff at the block boundary acts like a sharp impulse, and a sharp step
-spreads energy across the entire spectrum. Those phantom frequencies are
-called [spectral leakage](18-glossary.md#spectral-leakage). In speech, leakage is
-dangerous because the skirt leaking from a loud, low-pitched vowel harmonic
-can easily bury a quiet consonant harmonic higher up in the band.
+That vertical cliff at the block boundary acts like a sharp click, and a sharp step sprays energy across every frequency bin.
+Engineers call those phantom frequencies [spectral leakage](18-glossary.md#spectral-leakage).
+In speech, leakage is a real problem because the skirt spilling out of a loud, low-pitched vowel harmonic can bury a quiet consonant harmonic higher up in the band.
 
 <!-- end slot: leakage -->
 
@@ -105,11 +88,11 @@ downward. A **Hann** window tapers all the way to zero at both ends. A **Hamming
 window tapers down to 0.08, leaving a tiny step but sharpening the center peak.
 <span class="cite">Harris 1978, Proc. IEEE 66(1); US 5,701,390</span>
 
-In [**Figure 12**](#fig-window-shapes), look at a 6.5-cycle tone. Switch between
+In [**Figure 14**](#fig-window-shapes), look at a 6.5-cycle tone. Switch between
 **Rectangular**, **Hann**, and **Hamming** windows to watch the edge cliff
 fade away.
 
-<div data-fig-num="Figure 12" id="fig-window-shapes" data-anim="window-shapes" data-title="Tapering the edges of a block" data-caption="The same block cut three ways. Hann and Hamming fade the edges, so the cut has no sudden step." markdown="1">
+<div data-fig-num="Figure 14" id="fig-window-shapes" data-anim="window-shapes" data-title="Tapering the edges of a block" data-caption="The same block cut three ways. Hann and Hamming fade the edges, so the cut has no sudden step." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/window-shapes.png" width="1280" height="720" loading="lazy"
        alt="One 160-sample block of a cosine at 6.5 cycles, multiplied by Rectangular, Hann, and Hamming windows.">
@@ -142,12 +125,13 @@ to zero as you go back.
 
 <!-- slot: leakage -->
 
-In [**Figure 13**](#fig-leakage), you can see what that edge taper accomplishes in the
-spectrum. Drag the *Cycles in the block* slider between 6.00 and 7.00.
-Toggle the *Weak second tone* at 1,500 Hz, which sits at bin 30, 50 dB
-quieter than the main tone. Then switch between **Rectangular** and **Hann**.
+In [**Figure 15**](#fig-leakage), see what that edge taper does to the spectrum.
+Drag the *Cycles in the block* slider between 6.00 and 7.00, and toggle *Weak second tone* at 1,500 Hz.
+That second tone sits at bin 30, 50 dB quieter than the main tone.
+Under a rectangular cut at 6.50 cycles, the leakage skirt sits near −29 dB and completely buries that quiet tone.
+Switch to **Hann**, and the skirt drops below −80 dB so the weak tone pops right out at bin 30.
 
-<div data-fig-num="Figure 13" id="fig-leakage" data-anim="leakage" data-title="Spectral leakage from a tone between bins" data-caption="A tone between bins leaks across the spectrum. A window keeps that leak from hiding a weak tone nearby." markdown="1">
+<div data-fig-num="Figure 15" id="fig-leakage" data-anim="leakage" data-title="Spectral leakage from a tone between bins" data-caption="A tone between bins leaks across the spectrum. A window keeps that leak from hiding a weak tone nearby." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/leakage.png" width="1280" height="720" loading="lazy"
        alt="Spectral leakage comparison between a rectangular cut and a Hann window on a 6.5-cycle tone.">
@@ -183,11 +167,6 @@ Rectangular and Hann in turn to compare.
 </ol>
 </div>
 
-Under the rectangular cut at 6.50 cycles, the leakage skirt at bin 30 sits near
-−29 dB, completely hiding the −50 dB second tone. When you switch to the
-Hann window, the leakage skirt drops below −80 dB, and the weak tone at
-bin 30 stands out clearly.
-
 <!-- end slot: leakage -->
 
 <!-- slot: window-shapes -->
@@ -197,7 +176,7 @@ bin 30 stands out clearly.
 Rectangular, Hamming, and Hann all belong to the same raised-cosine family.
 They differ only in how much weight they leave at the ends of the block.
 Rectangular leaves full weight at 1.00, Hamming leaves 0.08, and Hann drops
-all the way to 0.00. Switch [**Figure 12**](#fig-window-shapes) to 3D to see the whole
+all the way to 0.00. Switch [**Figure 14**](#fig-window-shapes) to 3D to see the whole
 family laid out from front to back, with Hamming in between. The two side
 rails pinch the block edges closed as you go back.
 
@@ -228,7 +207,7 @@ main lobe.[^hann-lobe]
 </figure>
 <!-- end diagram -->
 
-Switch [**Figure 13**](#fig-leakage) to 3D to see the spectra of every setting
+Switch [**Figure 15**](#fig-leakage) to 3D to see the spectra of every setting
 from 6.00 to 7.00 cycles stacked one behind the other. Comparing
 Rectangular and Hann shows the fundamental tradeoff. A window trades a
 slightly wider peak for a massive drop in false leakage across the rest
@@ -236,26 +215,27 @@ of the band.
 
 <!-- end slot: leakage -->
 
-## Choosing the block length: time sharpness versus frequency sharpness
+## Time sharpness versus frequency sharpness
 
-Once you apply a smooth window, you must choose how many milliseconds each
-analysis block should last. That choice is governed by a physical tradeoff.
+Once you apply a smooth window, you still have to choose how many milliseconds each block should last.
+That choice runs straight into a physical tradeoff.
 
 - **Short blocks of 5 to 10 ms** pin down *when* a sound changes to within a
   few milliseconds, capturing sharp consonant clicks cleanly. But a 5 ms
   window has a main lobe 800 Hz wide, blurring individual voice harmonics
   into one smooth lump.
-- **Long blocks of 80 to 400 ms** resolve every voice harmonic into a razor-sharp
-  needle peak. But an 80 ms block spans an entire syllable transition,
-  smearing brief consonant bursts and pauses across neighboring vowels.
+- **Long blocks of 80 to 400 ms** separate every voice harmonic into a
+  razor-sharp needle peak. But an 80 ms block spans an entire syllable
+  transition, smearing brief consonant bursts and pauses across neighboring
+  vowels.
 
 <!-- slot: tradeoff -->
 
-In [**Figure 14**](#fig-tradeoff), test block lengths from 5 ms to 400 ms on a
-synthetic utterance containing two vowels, a short silence, and a sharp click
-at 230 ms.
+In [**Figure 16**](#fig-tradeoff), test block lengths from 5 ms to 400 ms on a
+made-up clip with two vowels and a short silence. Watch how a sharp click at
+230 ms sharpens or smears as you change the block length.
 
-<div data-fig-num="Figure 14" id="fig-tradeoff" data-anim="tradeoff" data-title="Time resolution versus frequency resolution" data-caption="Short blocks show when a click happens. Long blocks separate the harmonics. No block length does both." markdown="1">
+<div data-fig-num="Figure 16" id="fig-tradeoff" data-anim="tradeoff" data-title="Time resolution versus frequency resolution" data-caption="Short blocks show when a click happens. Long blocks separate the harmonics. No block length does both." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/tradeoff.png" width="1280" height="720" loading="lazy"
        alt="Three spectrograms of one 400 ms sound cut into 5, 20, and 80 ms blocks, comparing time sharpness of a click at 230 ms against frequency separation of harmonics.">
@@ -311,12 +291,12 @@ updates every 20 milliseconds, and so do MELP and GSM.
 
 ---
 
-**Next: [Multi-band excitation](07-multi-band-excitation.md).**
-Why a single voiced/unvoiced flag makes the voice sound buzzy, and how
-splitting the spectrum into independent voicing bands fixes it.
+**Next: [Why vocoders discard phase](04-phase.md).**
+Why your ear barely notices harmonic phase inside a steady vowel, and how
+dropping phase saves bits a 72-bit frame cannot spare.
 Back to [The Fourier transform and the DFT](02-fourier-and-the-dft.md), or
 to [the start](index.md).
 {: .chapter-nav }
 
-Last reviewed: 2026-10-13.
+Last reviewed: 2026-11-29.
 {: .source-note }

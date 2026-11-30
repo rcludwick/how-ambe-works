@@ -194,16 +194,8 @@ A pure sine wave has only one harmonic, so the filter can only scale and delay i
 Mathematicians call a shape like this an *eigenfunction* of a linear filter.
 Over a 20-millisecond slice, your vocal tract acts like a steady linear filter.
 Splitting speech into sine waves turns a messy pulse-reshaping problem into a simple list of gains across frequency.
-
-## The same rule on the radio side
-
-That rule is not unique to speech or acoustics.
-Any linear path that holds steady during a measurement treats sine waves the same way.
-
-Your radio gear obeys it too.
-A run of coax cable, the filters inside your transceiver, and the cavity duplexers at a repeater site can each make a sine wave stronger or weaker and delay it slightly.
-None of them changes its frequency.
-The same three numbers describe both the voice entering your microphone and the radio signal leaving your antenna.
+Your radio gear obeys the same rule.
+Coax, transceiver filters, and repeater duplexers can scale or delay a sine wave without changing its frequency.
 
 ## Watching a sentence as a sequence of spectra
 

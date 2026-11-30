@@ -100,7 +100,12 @@ function shortCaption(cap, text) {
     more.append(label, cap);
     summary = document.createElement("p");
     summary.className = "anim-figure__summary";
-    more.before(summary);
+    const head = figure.querySelector(":scope > .anim-figure__head");
+    if (head) {
+      head.after(summary);
+    } else {
+      more.before(summary);
+    }
   }
   summary.textContent = text;
 }
@@ -131,7 +136,7 @@ export function markEnhanced(host) {
   host.classList.add("is-enhanced");
   if (typeof document !== "undefined") {
     const preNumbered = host instanceof HTMLElement ? host.dataset.figNum : undefined;
-    const hosts = Array.from(document.querySelectorAll("[data-anim], figure[data-fig-num]"));
+    const hosts = Array.from(document.querySelectorAll("[data-anim], [data-fig-num]:not(.anim-figure__title)"));
     const idx = hosts.indexOf(host) + 1;
     if (preNumbered || idx > 0) {
       const label = preNumbered || `Figure ${idx}`;
