@@ -71,7 +71,7 @@ decoded output against the three possible gain conventions:
 - Root-mean-square (RMS) band energy
 - Integrated spectral power
 
-In [Figure 32](13-what-is-not-established.md#fig-gain-definitions), you can see how these three
+In [Figure 34](13-what-is-not-established.md#fig-gain-definitions), you can see how these three
 conventions produce different amplitude trajectories from identical input spectra.
 
 ## What black-box tests cannot establish

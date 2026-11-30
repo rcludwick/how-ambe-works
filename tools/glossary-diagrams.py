@@ -886,6 +886,148 @@ def hypotenuse_length():
     )
 
 
+def dft_roundtrip():
+    # Three-panel diagram: 160 samples -> DFT -> spectral numbers -> inverse DFT -> exact rebuilt wave.
+    # Synthetic multi-harmonic vowel-like wave (harmonics 1..4).
+    harmonics = [(1, 0.55, 0.2), (2, 0.38, 1.1), (3, 0.26, -0.5), (4, 0.16, 0.8)]
+
+    def sig(t: float) -> float:
+        return sum(a * math.sin(2 * math.pi * k * t + ph) for k, a, ph in harmonics)
+
+    # Panel boxes: left (x=18..188), middle (x=235..405), right (x=452..622)
+    y_mid = 128.0
+    amp = 48.0
+
+    def wave_pts(x0: float, x1: float, n: int = 120) -> list[tuple[float, float]]:
+        return [(x0 + (x1 - x0) * i / n, y_mid - amp * sig(i / n)) for i in range(n + 1)]
+
+    left_pts = wave_pts(16, 184)
+    right_pts = wave_pts(460, 626)
+
+    body = [
+        # Panel titles
+        text(100, 28, "160 audio samples", "gd-label gd-label--a", "middle"),
+        text(318, 28, "160 spectral numbers", "gd-label gd-label--c", "middle"),
+        text(543, 28, "160 samples rebuilt", "gd-label gd-label--b", "middle"),
+        # Left panel: original waveform
+        f'<path class="gd-axis" d="M16,{y_mid:.0f} L184,{y_mid:.0f}"/>',
+        line(left_pts, "gd-a"),
+        text(100, 212, "original wave", "gd-label", "middle"),
+        # Arrow 1: DFT ->
+        f'<path class="gd-mark" d="M192,{y_mid:.0f} L222,{y_mid:.0f} M216,{y_mid - 5:.0f} L222,{y_mid:.0f} L216,{y_mid + 5:.0f}"/>',
+        text(207, y_mid - 14, "DFT", "gd-label", "middle"),
+        # Middle panel: spectrum stems at harmonics 1..4
+        f'<path class="gd-axis" d="M232,176 L402,176"/>',
+    ]
+
+    for k, a, _ in harmonics:
+        xk = 248 + (k - 1) * 38
+        yk = 176 - a * 165
+        body.append(f'<path class="gd-c gd-bar" d="M{xk:.1f},176 L{xk:.1f},{yk:.1f}"/>')
+        body.append(text(xk, 194, f"{k}f₀", "gd-label", "middle"))
+
+    body.extend([
+        text(318, 212, "amplitude + phase per bin", "gd-label", "middle"),
+        # Arrow 2: Inverse DFT ->
+        f'<path class="gd-mark" d="M412,{y_mid:.0f} L448,{y_mid:.0f} M442,{y_mid - 5:.0f} L448,{y_mid:.0f} L442,{y_mid + 5:.0f}"/>',
+        text(430, y_mid - 32, "inverse", "gd-label", "middle"),
+        text(430, y_mid - 14, "DFT", "gd-label", "middle"),
+        # Right panel: rebuilt wave (solid teal) directly over dashed original
+        f'<path class="gd-axis" d="M460,{y_mid:.0f} L626,{y_mid:.0f}"/>',
+        line(right_pts, "gd-b"),
+        f'<path class="gd-a gd-dash" style="stroke-width:1.6" d="{path(right_pts)}"/>',
+        text(543, 212, "exact match, 0 error", "gd-label gd-label--b", "middle"),
+    ])
+
+    return figure(
+        "dft-roundtrip",
+        "Three panels left to right: 160 samples of a waveform, arrow labeled DFT to four spectral bars showing amplitude and phase per bin, arrow labeled inverse DFT to 160 rebuilt samples landing directly on top of the original dashed wave with zero error.",
+        "Running the DFT turns 160 audio samples into 160 spectral numbers. Running the inverse DFT adds those sine and cosine waves back together and recovers the exact original wave.",
+        body,
+        height=230,
+    )
+
+
+def speech_spectrum():
+    # Two-row spectrum (0 to 4 kHz): top = vowel "ah" (harmonic spikes + formant envelope),
+    # bottom = consonant "sh" (jagged noise floor + broad high-frequency envelope, no harmonics).
+    x0, x1 = 126.0, 616.0
+    max_hz = 4000.0
+
+    def fx(hz: float) -> float:
+        return x0 + (x1 - x0) * (hz / max_hz)
+
+    def vowel_env(hz: float) -> float:
+        # Three formant peaks around 720, 1220, 2600 Hz on a gentle spectral tilt (0..1)
+        f1 = 0.85 * math.exp(-0.5 * ((hz - 720.0) / 180.0) ** 2)
+        f2 = 0.68 * math.exp(-0.5 * ((hz - 1280.0) / 220.0) ** 2)
+        f3 = 0.44 * math.exp(-0.5 * ((hz - 2600.0) / 300.0) ** 2)
+        base = 0.16 * math.exp(-hz / 2800.0)
+        return min(1.0, base + f1 + f2 + f3)
+
+    def sh_env(hz: float) -> float:
+        # Broad fricative hump peaking around 2700 Hz
+        hump = 0.72 * math.exp(-0.5 * ((hz - 2700.0) / 720.0) ** 2)
+        return min(1.0, 0.06 + hump)
+
+    y1_base, h1 = 114.0, 82.0
+    y2_base, h2 = 228.0, 74.0
+
+    body = [
+        # Top row: vowel "ah"
+        f'<path class="gd-axis" d="M{x0:.0f},{y1_base:.0f} L{x1:.0f},{y1_base:.0f}"/>',
+        text(x0 - 10, y1_base - 44, 'vowel "ah"', "gd-label gd-label--a", "end"),
+    ]
+
+    # Harmonic spikes every 150 Hz
+    f0 = 150.0
+    k = 1
+    while k * f0 <= 3900.0:
+        hz = k * f0
+        xh = fx(hz)
+        yh = y1_base - h1 * vowel_env(hz)
+        body.append(f'<path class="gd-a" style="stroke-width:2" d="M{xh:.1f},{y1_base:.0f} L{xh:.1f},{yh:.1f}"/>')
+        k += 1
+
+    # Smooth formant envelope over the vowel spikes
+    env_pts = [(fx(max_hz * i / 160), y1_base - h1 * vowel_env(max_hz * i / 160)) for i in range(161)]
+    body.append(f'<path class="gd-c gd-dash" style="stroke-width:2" d="{path(env_pts)}"/>')
+    body.append(text(fx(720), y1_base - h1 - 10, "formant envelope", "gd-label gd-label--c", "start"))
+    body.append(text(fx(2750), y1_base - 62, "harmonics every 150 Hz", "gd-label gd-label--a", "start"))
+
+    # Bottom row: consonant "sh"
+    body.append(f'<path class="gd-axis" d="M{x0:.0f},{y2_base:.0f} L{x1:.0f},{y2_base:.0f}"/>')
+    body.append(text(x0 - 10, y2_base - 36, 'consonant "sh"', "gd-label gd-label--b", "end"))
+
+    # Deterministic jagged noise spectrum under sh_env
+    noise_pts = []
+    for i in range(140):
+        hz = max_hz * i / 139.0
+        # Deterministic pseudo-random ripple in [0.45, 1.05]
+        ripple = 0.72 + 0.28 * math.sin(i * 1.93 + 0.4) * math.cos(i * 3.17 - 0.8)
+        val = max(0.02, min(1.0, sh_env(hz) * ripple))
+        noise_pts.append((fx(hz), y2_base - h2 * val))
+    body.append(f'<path class="gd-b" style="stroke-width:1.6" d="{path(noise_pts)}"/>')
+
+    sh_pts = [(fx(max_hz * i / 120), y2_base - h2 * sh_env(max_hz * i / 120)) for i in range(121)]
+    body.append(f'<path class="gd-c gd-dash" style="stroke-width:2" d="{path(sh_pts)}"/>')
+    body.append(text(fx(200), y2_base - 48, "broad noise shape with no harmonics", "gd-label gd-label--b", "start"))
+
+    # Shared frequency axis ticks (0 to 4 kHz)
+    for khz in range(5):
+        xt = fx(khz * 1000.0)
+        body.append(f'<path class="gd-axis" d="M{xt:.1f},{y2_base:.0f} L{xt:.1f},{y2_base + 5:.0f}"/>')
+        body.append(text(xt, y2_base + 20, f"{khz} kHz", "gd-label", "middle"))
+
+    return figure(
+        "speech-spectrum",
+        "Two spectra from 0 to 4 kHz. Top, a vowel with evenly spaced blue harmonic spikes capped by a dashed amber formant envelope. Bottom, the consonant sh with a jagged teal noise spectrum and a broad high-frequency mound with no harmonic spikes.",
+        "A vowel spectrum pairs evenly spaced harmonic spikes from your vocal cords with broad formant hills from your mouth. An unvoiced consonant like sh drops the spikes and leaves a broad noise shape.",
+        body,
+        height=262,
+    )
+
+
 DIAGRAMS = {
     "sine-wave": sine_wave,
     "pitch-period": pitch_period,
@@ -899,6 +1041,8 @@ DIAGRAMS = {
     "sinusoid": sinusoid,
     "phase": phase,
     "hypotenuse-length": hypotenuse_length,
+    "dft-roundtrip": dft_roundtrip,
+    "speech-spectrum": speech_spectrum,
     "leakage": leakage,
     "window": window,
     "frames": frames,

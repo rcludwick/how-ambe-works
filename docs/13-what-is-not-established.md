@@ -122,13 +122,13 @@ speech:
   −60 dB high harmonic pulls the frame average down just as strongly
   as a 0 dB fundamental pulls it up!
 
-In [**Figure 32**](#fig-gain-definitions), you can compare <i>G</i><sub>E</sub> (solid line) against <i>G</i><sub>L</sub>
+In [**Figure 34**](#fig-gain-definitions), you can compare <i>G</i><sub>E</sub> (solid line) against <i>G</i><sub>L</sub>
 (dashed line) on four frames. The solid line sits at 0 dB. Two are the flattest and the steepest
 [vowel](18-glossary.md#vowel) frames. The other two have the exact same
 spectral spread[^spread] yet differ by **19.2 dB** in the gap
 between <i>G</i><sub>E</sub> and <i>G</i><sub>L</sub>.
 
-<div data-fig-num="Figure 32" id="fig-gain-definitions" data-anim="gain-definitions" data-title="Comparing log-of-mean-energy and mean-of-logs gain" data-caption="Two ways to measure a frame’s level, and how far apart they land on flat and steep spectra." markdown="1">
+<div data-fig-num="Figure 34" id="fig-gain-definitions" data-anim="gain-definitions" data-title="Comparing log-of-mean-energy and mean-of-logs gain" data-caption="Two ways to measure a frame’s level, and how far apart they land on flat and steep spectra." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/gain-definitions.png" width="1280" height="720" loading="lazy"
        alt="Harmonic levels of two voiced frames with nearly identical spread (18.4 and 18.5 dB) whose mean-of-logs gain sits 36.9 dB and 17.7 dB below log-of-mean-energy.">
@@ -158,7 +158,7 @@ harmonics and the other is loud at both ends. Their gaps differ by
 </ol>
 </div>
 
-Switch [**Figure 32**](#fig-gain-definitions) to 3D to see all 661 voiced frames across all eight
+Switch [**Figure 34**](#fig-gain-definitions) to 3D to see all 661 voiced frames across all eight
 hardware-decoded recordings, with the side wall showing how the gap between
 <i>G</i><sub>E</sub> and <i>G</i><sub>L</sub> widens and scatters by up to 24 dB even among
 frames with identical spectral spread.

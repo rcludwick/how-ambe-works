@@ -12,7 +12,7 @@ The primary references for this chapter are the JARL D-STAR system
 specification[^jarl] and DVSI's channel-coding patent US 5,870,405[^405].
 
 Before getting to the error-correcting codes, step through
-[**Figure 24**](#fig-frame-path) to follow one 20-millisecond [vowel](18-glossary.md#vowel)
+[**Figure 26**](#fig-frame-path) to follow one 20-millisecond [vowel](18-glossary.md#vowel)
 frame on its whole round trip. It starts as 160 input samples entering the
 AMBE-3000 chip and becomes 72 channel bits on the wire. The receiver turns
 those bits back into audio. Press *Play the walk-through* to watch the steps run
@@ -20,7 +20,7 @@ on their own.
 
 <!-- slot: frame-path -->
 
-<div data-fig-num="Figure 24" id="fig-frame-path" data-anim="frame-path" data-clips="lr-b,lj-b" data-caption="One 20 ms frame of speech followed through a real AMBE-3000, from audio to bits and back." markdown="1">
+<div data-fig-num="Figure 26" id="fig-frame-path" data-anim="frame-path" data-clips="lr-b,lj-b" data-caption="One 20 ms frame of speech followed through a real AMBE-3000, from audio to bits and back." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/frame-path.png" width="1280" height="720" loading="lazy"
        alt="Six panels following one 20 ms frame of a recorded vowel: its 160 input samples, its spectrum with a comb at the pitch harmonics, eight band voicing bars, a closed box for the encoder, the 72-bit frame the chip produced written in hex, and the spectrum of the chip's decoded audio.">
@@ -102,14 +102,14 @@ transmission:
 
 ## Inspecting the 72 voice bits on the wire
 
-[**Figure 25**](#fig-bits) displays the 72 channel bits that a hardware DVSI
+[**Figure 27**](#fig-bits) displays the 72 channel bits that a hardware DVSI
 AMBE-3000 chip emits for each 20-millisecond frame of a spoken sentence. That's
 9 bytes per frame. The figure outlines every bit that flipped since the
 previous frame. Step through the frames and watch where the changes fall:
 
 <!-- slot: bits -->
 
-<div data-fig-num="Figure 25" id="fig-bits" data-anim="bits" data-title="The 72 captured channel bits of a 20 ms voice frame" data-caption="The 72 bits the chip sent for each frame. Even in a steady vowel, the changes spread across all 9 bytes." markdown="1">
+<div data-fig-num="Figure 27" id="fig-bits" data-anim="bits" data-title="The 72 captured channel bits of a 20 ms voice frame" data-caption="The 72 bits the chip sent for each frame. Even in a steady vowel, the changes spread across all 9 bytes." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/bits.png" width="1280" height="720" loading="lazy"
        alt="The 72 bits of one captured D-STAR voice frame drawn as a grid of nine bytes by eight bits, with the 35 bits that changed since the previous frame outlined.">
@@ -226,13 +226,13 @@ Hamming codes correct effortlessly.
 
 <!-- slot: fec-protection -->
 
-In [**Figure 26**](#fig-fec-protection), you can test both mechanisms directly. Drag
+In [**Figure 28**](#fig-fec-protection), you can test both mechanisms directly. Drag
 the channel bit error rate (BER), or set off a burst of errors across the
 frame. Toggle *Interleave* to see a 6-bit burst spread across separate
 codewords, and watch a 4-error hit on <i>u</i><sub>0</sub> trip the
 frame-repeat error meter:
 
-<div data-fig-num="Figure 26" data-anim="fec-protection" id="fig-fec-protection" data-title="Golay and Hamming error correction with bit interleaving" data-caption="Golay and Hamming codes, with interleaving, protecting the most important bits against errors." markdown="1">
+<div data-fig-num="Figure 28" data-anim="fec-protection" id="fig-fec-protection" data-title="Golay and Hamming error correction with bit interleaving" data-caption="Golay and Hamming codes, with interleaving, protecting the most important bits against errors." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/fec-protection.png" width="1280" height="720" loading="lazy"
        alt="Word error curves for Golay, Hamming, and bare vectors against channel bit error rate, and a 144-bit frame showing burst error spreading through an interleaver.">

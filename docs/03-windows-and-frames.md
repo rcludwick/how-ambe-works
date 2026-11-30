@@ -88,11 +88,11 @@ downward. A **Hann** window tapers all the way to zero at both ends. A **Hamming
 window tapers down to 0.08, leaving a tiny step but sharpening the center peak.
 <span class="cite">Harris 1978, Proc. IEEE 66(1); US 5,701,390</span>
 
-In [**Figure 14**](#fig-window-shapes), look at a 6.5-cycle tone. Switch between
+In [**Figure 16**](#fig-window-shapes), look at a 6.5-cycle tone. Switch between
 **Rectangular**, **Hann**, and **Hamming** windows to watch the edge cliff
 fade away.
 
-<div data-fig-num="Figure 14" id="fig-window-shapes" data-anim="window-shapes" data-title="Tapering the edges of a block" data-caption="The same block cut three ways. Hann and Hamming fade the edges, so the cut has no sudden step." markdown="1">
+<div data-fig-num="Figure 16" id="fig-window-shapes" data-anim="window-shapes" data-title="Tapering the edges of a block" data-caption="The same block cut three ways. Hann and Hamming fade the edges, so the cut has no sudden step." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/window-shapes.png" width="1280" height="720" loading="lazy"
        alt="One 160-sample block of a cosine at 6.5 cycles, multiplied by Rectangular, Hann, and Hamming windows.">
@@ -125,13 +125,13 @@ to zero as you go back.
 
 <!-- slot: leakage -->
 
-In [**Figure 15**](#fig-leakage), see what that edge taper does to the spectrum.
+In [**Figure 17**](#fig-leakage), see what that edge taper does to the spectrum.
 Drag the *Cycles in the block* slider between 6.00 and 7.00, and toggle *Weak second tone* at 1,500 Hz.
 That second tone sits at bin 30, 50 dB quieter than the main tone.
 Under a rectangular cut at 6.50 cycles, the leakage skirt sits near −29 dB and completely buries that quiet tone.
 Switch to **Hann**, and the skirt drops below −80 dB so the weak tone pops right out at bin 30.
 
-<div data-fig-num="Figure 15" id="fig-leakage" data-anim="leakage" data-title="Spectral leakage from a tone between bins" data-caption="A tone between bins leaks across the spectrum. A window keeps that leak from hiding a weak tone nearby." markdown="1">
+<div data-fig-num="Figure 17" id="fig-leakage" data-anim="leakage" data-title="Spectral leakage from a tone between bins" data-caption="A tone between bins leaks across the spectrum. A window keeps that leak from hiding a weak tone nearby." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/leakage.png" width="1280" height="720" loading="lazy"
        alt="Spectral leakage comparison between a rectangular cut and a Hann window on a 6.5-cycle tone.">
@@ -176,7 +176,7 @@ Rectangular and Hann in turn to compare.
 Rectangular, Hamming, and Hann all belong to the same raised-cosine family.
 They differ only in how much weight they leave at the ends of the block.
 Rectangular leaves full weight at 1.00, Hamming leaves 0.08, and Hann drops
-all the way to 0.00. Switch [**Figure 14**](#fig-window-shapes) to 3D to see the whole
+all the way to 0.00. Switch [**Figure 16**](#fig-window-shapes) to 3D to see the whole
 family laid out from front to back, with Hamming in between. The two side
 rails pinch the block edges closed as you go back.
 
@@ -207,7 +207,7 @@ main lobe.[^hann-lobe]
 </figure>
 <!-- end diagram -->
 
-Switch [**Figure 15**](#fig-leakage) to 3D to see the spectra of every setting
+Switch [**Figure 17**](#fig-leakage) to 3D to see the spectra of every setting
 from 6.00 to 7.00 cycles stacked one behind the other. Comparing
 Rectangular and Hann shows the fundamental tradeoff. A window trades a
 slightly wider peak for a massive drop in false leakage across the rest
@@ -231,11 +231,11 @@ That choice runs straight into a physical tradeoff.
 
 <!-- slot: tradeoff -->
 
-In [**Figure 16**](#fig-tradeoff), test block lengths from 5 ms to 400 ms on a
+In [**Figure 18**](#fig-tradeoff), test block lengths from 5 ms to 400 ms on a
 made-up clip with two vowels and a short silence. Watch how a sharp click at
 230 ms sharpens or smears as you change the block length.
 
-<div data-fig-num="Figure 16" id="fig-tradeoff" data-anim="tradeoff" data-title="Time resolution versus frequency resolution" data-caption="Short blocks show when a click happens. Long blocks separate the harmonics. No block length does both." markdown="1">
+<div data-fig-num="Figure 18" id="fig-tradeoff" data-anim="tradeoff" data-title="Time resolution versus frequency resolution" data-caption="Short blocks show when a click happens. Long blocks separate the harmonics. No block length does both." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/tradeoff.png" width="1280" height="720" loading="lazy"
        alt="Three spectrograms of one 400 ms sound cut into 5, 20, and 80 ms blocks, comparing time sharpness of a click at 230 ms against frequency separation of harmonics.">

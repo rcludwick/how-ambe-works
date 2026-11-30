@@ -88,7 +88,7 @@ to right, one 20-millisecond column at a time:
 3. It samples the height of the formant envelope at each harmonic peak.
 4. It packages those numbers into 72 bits and transmits the frame over the RF link.
 
-In [**Figure 30**](12-listen.md#fig-listen-terrain), you can compare the original speech
+In [**Figure 32**](12-listen.md#fig-listen-terrain), you can compare the original speech
 spectrogram against the spectrogram reconstructed by a commercial DVSI AMBE-3000 chip.
 The reconstructed spectrogram preserves the pitch trajectories, formant contours, and
 voicing boundaries. The chip reproduces clear voice while using only a fraction of the

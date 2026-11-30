@@ -67,13 +67,13 @@ the single index of the closest codebook entry.
 
 <!-- slot: vq-space -->
 
-In [**Figure 21**](#fig-vq-space), you can see why a codebook beats a scalar grid whenever
+In [**Figure 23**](#fig-vq-space), you can see why a codebook beats a scalar grid whenever
 neighboring harmonics move together. Switch between the scalar *Grid* and
 the vector *Codebook*, and adjust the correlation with *Stretch*. You can also
 switch the data source to *Speech* to plot harmonics 4, 5, and 6 across real
 spoken [vowels](18-glossary.md#vowel):
 
-<div data-fig-num="Figure 21" id="fig-vq-space" data-anim="vq-space" data-title="Scalar grid versus vector codebook" data-caption="Neighboring harmonics rise and fall together, so a trained codebook puts its codes where the points actually are." markdown="1">
+<div data-fig-num="Figure 23" id="fig-vq-space" data-anim="vq-space" data-title="Scalar grid versus vector codebook" data-caption="Neighboring harmonics rise and fall together, so a trained codebook puts its codes where the points actually are." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/vq-space.png" width="1280" height="720" loading="lazy"
        alt="Comparison between a 6-bit scalar grid with 55 empty cubes and a 64-entry trained vector codebook where every entry sits on the populated diagonal band.">
@@ -132,13 +132,13 @@ US 5,870,405 describe its stages between them.
 <!-- slot: envelope -->
 
 First, look at the raw harmonic amplitudes the encoder has to send. In
-[**Figure 22**](#fig-envelope), each dot is the decibel level of one harmonic in
+[**Figure 24**](#fig-envelope), each dot is the decibel level of one harmonic in
 a 20 ms vowel frame. Drag the *Round to grid* slider to see how much error
 plain rounding adds. Then step on to compare the frame with the ones before
 and after it. The 3D view stacks 30 consecutive 20 ms frames of the vowel in
 depth.
 
-<div data-fig-num="Figure 22" id="fig-envelope" data-anim="envelope" data-title="Harmonic levels of a vowel frame and its neighbors" data-caption="One vowel frame’s harmonic levels, the error that rounding them adds, and the frames around it." markdown="1">
+<div data-fig-num="Figure 24" id="fig-envelope" data-anim="envelope" data-title="Harmonic levels of a vowel frame and its neighbors" data-caption="One vowel frame’s harmonic levels, the error that rounding them adds, and the frames around it." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/envelope.png" width="1280" height="720" loading="lazy"
        alt="Harmonic amplitudes of a single 20 ms vowel frame sampled at multiples of the fundamental frequency.">
@@ -174,7 +174,7 @@ by number, which the second stage below deals with.
 
 <!-- end slot: envelope -->
 
-Two physical properties stand out in [**Figure 22**](#fig-envelope), and they drive the three
+Two physical properties stand out in [**Figure 24**](#fig-envelope), and they drive the three
 stages of AMBE's envelope coder.
 
 ### Stage 1: Predict the current frame from the previous frame
@@ -193,7 +193,7 @@ frames[^011].
 
 ### Stage 2: Resample the previous envelope to match the new harmonic count <i>L</i>
 
-As the speaker's pitch glides across [**Figure 22**](#fig-envelope), the number of harmonics
+As the speaker's pitch glides across [**Figure 24**](#fig-envelope), the number of harmonics
 fitting below 3,700 Hz shifts from 27 to 30. You cannot subtract a 27-element
 list from a 30-element list index by index.
 
@@ -218,12 +218,12 @@ transformed with a [Discrete Cosine Transform (DCT)](18-glossary.md#prediction-r
 
 <!-- slot: envelope-blocks -->
 
-In [**Figure 23**](#fig-envelope-blocks), you can see this hierarchy in action on a 28-harmonic vowel
+In [**Figure 25**](#fig-envelope-blocks), you can see this hierarchy in action on a 28-harmonic vowel
 frame split into 6 blocks. Drag *Coefficients kept per block* down from all
 coefficients to 1, which leaves only the PRBA staircase, and watch fine ripple disappear
 first while the overall level bar and 6-band spectral shape remain intact:
 
-<div data-fig-num="Figure 23" id="fig-envelope-blocks" data-anim="envelope-blocks" data-title="Block DCT hierarchy from level and tilt to fine detail" data-caption="The spectral envelope split into blocks. Dropping coefficients removes fine detail first and keeps each block’s level." markdown="1">
+<div data-fig-num="Figure 25" id="fig-envelope-blocks" data-anim="envelope-blocks" data-title="Block DCT hierarchy from level and tilt to fine detail" data-caption="The spectral envelope split into blocks. Dropping coefficients removes fine detail first and keeps each block’s level." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/envelope-blocks.png" width="1280" height="720" loading="lazy"
        alt="28 harmonic amplitudes split into six blocks and reconstructed from 1 to all DCT coefficients per block.">

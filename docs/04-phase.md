@@ -130,7 +130,7 @@ conditions.
 - The derivative at the end of the interval matches the measured frequency of frame n+1.
 - The decoder adds a whole multiple of 2π to eliminate artificial phase wrapping.
 
-In [**Figure 28**](11-synthesis.md#fig-frame-boundary), you can inspect how cubic phase
+In [**Figure 30**](11-synthesis.md#fig-frame-boundary), you can inspect how cubic phase
 interpolation glides each harmonic oscillator smoothly across the 20-millisecond
 boundary, eliminating boundary clicks completely.
 

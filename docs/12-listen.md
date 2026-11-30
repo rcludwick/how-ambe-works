@@ -62,12 +62,12 @@ patterns stand out both to your ear and in the spectral measurements:
 
 ## Comparing the original and decoded spectra in 2D and 3D
 
-In [**Figure 30**](#fig-listen-terrain), you can compare the [spectrograms](18-glossary.md#spectrogram) of the original audio
+In [**Figure 32**](#fig-listen-terrain), you can compare the [spectrograms](18-glossary.md#spectrogram) of the original audio
 and the AMBE-3000 decoded audio. Between them sits their decibel difference,
 the decoded level minus the original. The panel beside them shows how much deeper the
 valleys sit between the first seven harmonics. Step through the clips:
 
-<div data-fig-num="Figure 30" id="fig-listen-terrain" data-anim="listen-terrain" data-title="Original versus decoded spectrograms and harmonic valleys" data-caption="The original and decoded spectrum of each test sentence side by side, with the depth of the gaps between harmonics." markdown="1">
+<div data-fig-num="Figure 32" id="fig-listen-terrain" data-anim="listen-terrain" data-title="Original versus decoded spectrograms and harmonic valleys" data-caption="The original and decoded spectrum of each test sentence side by side, with the depth of the gaps between harmonics." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/listen-terrain.png" width="1280" height="720" loading="lazy"
        alt="Spectrograms of the CQ call before and after the AMBE-3000 chip, their difference, and the mean harmonic valley profile.">
