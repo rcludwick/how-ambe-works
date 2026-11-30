@@ -56,6 +56,17 @@ the window reach 47 samples into the previous frame."
 When only a few lines of text sit below a large figure at the end of a
 section, move them above the figure instead.
 
+**Put every chapter image or diagram in a numbered figure card.**
+Wrap static SVGs and images in chapters inside a numbered `.anim-figure`
+card (`data-fig-num`), list it in `19-diagrams.md`, and run `just figures-write`
+so captions sit above the graphic and every reference stays in sync.
+
+**Name the chapter when linking to a figure on another page.**
+Never write "In **Figure 3**, drag the slider" when Figure 3 lives on a
+different page. Tell the reader where the link goes ("Back in Chapter 1,
+**Figure 3** lets you drag the phase slider..." or "Later in Chapter 11,
+**Figure 33** compares...").
+
 **Keep each sentence to two commas or fewer.**
 The Oxford comma counts. When a sentence needs a third comma, split it in
 two. Don't drop the comma or swap in a semicolon. "The radio sends the

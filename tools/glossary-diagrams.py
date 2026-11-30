@@ -751,7 +751,7 @@ def phase_scramble():
             v = sum(math.cos(2 * math.pi * k * 3 * t + ph[k - 1]) for k in range(1, 11)) / 10
             pts.append((x0 + (x1 - x0) * t, y0 - 48 * v))
         body += [axis(y0, x0, x1), line(pts, cls), text(x0 - 14, y0 + 5, name, f"gd-label {lab}", "end")]
-    body.append(text((x0 + x1) / 2, 254, "time, three pitch periods →", "gd-label", "middle"))
+    body.append(text((x0 + x1) / 2, 254, "time across three pitch periods", "gd-label", "middle"))
     return figure(
         "phase-scramble",
         "Two waveforms built from the same ten harmonics with the same amplitudes. With every phase at zero they add up to tall, narrow pulses. With random phases they add up to a low, ragged wave.",

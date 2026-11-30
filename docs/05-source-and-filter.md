@@ -102,7 +102,7 @@ In 1988, Daniel Griffin and Jae Lim solved this limitation by introducing the
 switch to the entire frame, MBE divides the spectrum into multiple frequency bands.
 Lower bands can synthesize periodic harmonics while upper bands synthesize shaped noise.
 
-In [**Figure 20**](07-multi-band-excitation.md#fig-voicing), you can compare one
+In [**Figure 23**](07-multi-band-excitation.md#fig-voicing), you can compare one
 voicing switch for the whole frame against eight bands that each get their own
 switch. Step through a vowel, a hiss and a mixed frame of real speech.
 

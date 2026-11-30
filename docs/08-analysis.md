@@ -33,13 +33,13 @@ forward by 160 samples on every frame
 Because each 255-sample window advances by only 160 samples, the encoder
 analyzes **95 of every 160 samples twice**, once in the current frame and once
 in the next.
-In [**Figure 21**](#fig-frames), you can scrub through a spoken sentence and
+In [**Figure 24**](#fig-frames), you can scrub through a spoken sentence and
 toggle *Windows* to see how the 255-sample Hamming window reaches 47 samples
 into the previous frame and 48 samples into the next frame. Press *3D* to pull
 consecutive frames apart from front to back, with the shaded 95-sample overlap
 strips on the floor between neighboring windows:
 
-<div data-fig-num="Figure 21" id="fig-frames" data-anim="frames" data-title="20 ms frames and their overlapping analysis windows" data-caption="Each 20 ms frame moves on 160 samples, but its 255-sample window reaches into the frames on both sides." markdown="1">
+<div data-fig-num="Figure 24" id="fig-frames" data-anim="frames" data-title="20 ms frames and their overlapping analysis windows" data-caption="Each 20 ms frame moves on 160 samples, but its 255-sample window reaches into the frames on both sides." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/frames.png" width="1280" height="720" loading="lazy"
        alt="Nine 20 ms frames of a spoken sentence, 108 to 116, with overlapping 255-sample Hamming analysis windows stacked in depth and frame 112 highlighted. Each window moves on 160 samples, so it shares 95 samples with the next, shaded on the floor between the rows.">
@@ -143,7 +143,7 @@ within a tight threshold of the maximum
 
 <!-- slot: pitch-search -->
 
-In [**Figure 22**](#fig-pitch-search), slide the candidate period <i>P</i> from 22 to
+In [**Figure 25**](#fig-pitch-search), slide the candidate period <i>P</i> from 22 to
 114 samples to see how the comb teeth line up with the autocorrelation peaks
 at <i>P</i> = 46 samples. You'll also see why <i>P</i> = 23, half the period,
 scores lower and how sub-multiple checking avoids the double-period trap at
@@ -153,7 +153,7 @@ follow the winning pitch ridge across the spoken clip. The dashed lines there
 mark the ± 20% frame-to-frame look-back corridor that dynamic programming
 pitch tracking uses <span class="cite">US 5,216,747</span>:
 
-<div data-fig-num="Figure 22" id="fig-pitch-search" data-anim="pitch-search" data-title="Autocorrelation comb and pitch score" data-caption="Each candidate pitch period, scored by adding up the autocorrelation at one, two and three periods." markdown="1">
+<div data-fig-num="Figure 25" id="fig-pitch-search" data-anim="pitch-search" data-title="Autocorrelation comb and pitch score" data-caption="Each candidate pitch period, scored by adding up the autocorrelation at one, two and three periods." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/pitch-search.png" width="1280" height="720" loading="lazy"
        alt="Autocorrelation of 255 samples with a candidate pitch comb at 46 samples and the resulting pitch score curve.">

@@ -30,9 +30,9 @@ tracker searches periods from 22 to 114.5 samples, or roughly 70 to 364 Hz
 </figure>
 <!-- end diagram -->
 
-- **See it in action:** [Figure 19](07-multi-band-excitation.md#fig-harmonics)
+- **See it in action:** [Figure 22](07-multi-band-excitation.md#fig-harmonics)
   shows how <i>f</i><sub>0</sub> controls the harmonic count <i>L</i>.
-  [Figure 22](08-analysis.md#fig-pitch-search) shows how the encoder searches for
+  [Figure 25](08-analysis.md#fig-pitch-search) shows how the encoder searches for
   the pitch period.
 
 ### Formant {#formant}
@@ -52,7 +52,7 @@ pitch.
 
 - **See it in action:** [Figure 7](01-why-sinusoids.md#fig-utterance-spectra) shows
   formant peaks moving across a spoken sentence.
-  [Figure 24](09-quantization.md#fig-envelope) shows the formant envelope
+  [Figure 27](09-quantization.md#fig-envelope) shows the formant envelope
   sampled at each harmonic.
 
 ### Voiced and unvoiced speech {#voiced-and-unvoiced-speech}
@@ -75,7 +75,7 @@ noise in upper bands at the exact same instant
 
 - **See it in action:** [Figure 5](01-why-sinusoids.md#fig-utterance) shows a
   repeating vowel next to an unvoiced fricative.
-  [Figure 20](07-multi-band-excitation.md#fig-voicing) shows voiced and
+  [Figure 23](07-multi-band-excitation.md#fig-voicing) shows voiced and
   unvoiced bands across a spoken sentence.
 
 ### Vocal folds and vocal tract {#vocal-folds-and-vocal-tract}
@@ -93,7 +93,7 @@ AMBE sends the buzz and the shape as separate numbers. The buzz becomes the
 [spectral envelope](#spectral-envelope)
 <span class="cite">Griffin &amp; Lim 1988, §II</span>.
 
-- **See it in action:** [Figure 19](07-multi-band-excitation.md#fig-harmonics)
+- **See it in action:** [Figure 22](07-multi-band-excitation.md#fig-harmonics)
   shows the harmonic comb under its spectral envelope.
 
 ### Acoustic filter {#acoustic-filter}
@@ -165,7 +165,7 @@ adds the buzz of the vocal folds under the hiss
 <!-- end diagram -->
 
 - **See it in action:** [Figure 5](01-why-sinusoids.md#fig-utterance) shows the
-  "sh" in "shells". [Figure 20](07-multi-band-excitation.md#fig-voicing) shows
+  "sh" in "shells". [Figure 23](07-multi-band-excitation.md#fig-voicing) shows
   a vowel, a fricative and a mixed frame.
 
 ### Sibilant {#sibilant}
@@ -275,12 +275,12 @@ their cycle starts. This site describes speech as a sum of sinusoids, and
 <!-- end math -->
 
 A sine wave and a cosine wave are two views of one point going round a
-circle. In [**Figure 33**](#fig-complex-glossary), step through to watch the point
+circle. In [**Figure 36**](#fig-complex-glossary), step through to watch the point
 turn. You can drag the 3D view to see its path from any side.
 
 <!-- slot: complex -->
 
-<div data-fig-num="Figure 33" id="fig-complex-glossary" data-anim="complex" data-title="A point going round a circle draws a sine wave and a cosine wave" data-caption="One point turning round a circle. Its two shadows are a cosine wave and a sine wave, the same sinusoid a quarter turn apart." markdown="1">
+<div data-fig-num="Figure 36" id="fig-complex-glossary" data-anim="complex" data-title="A point going round a circle draws a sine wave and a cosine wave" data-caption="One point turning round a circle. Its two shadows are a cosine wave and a sine wave, the same sinusoid a quarter turn apart." markdown="1">
 <figure class="anim-fallback" markdown="0">
   <img src="assets/posters/complex.png" width="1280" height="720" loading="lazy"
        alt="Left: a square plane with a point at radius 1 and 35 degrees from the real axis. Right: x plotted over two turns as a cosine, and y as a sine.">
@@ -370,8 +370,8 @@ higher-pitched voice <span class="cite">US 5,701,390; US 5,754,974</span>.
 
 - **See it in action:** [Figure 6](01-why-sinusoids.md#fig-filter) shows the
   harmonics inside a filtered wave.
-  [Figure 19](07-multi-band-excitation.md#fig-harmonics) shows the harmonic comb
-  across pitch. [Figure 29](11-synthesis.md#fig-harmonic-sum) shows individual
+  [Figure 22](07-multi-band-excitation.md#fig-harmonics) shows the harmonic comb
+  across pitch. [Figure 32](11-synthesis.md#fig-harmonic-sum) shows individual
   harmonics summing into a speech waveform.
 
 ### Harmonic comb {#harmonic-comb}
@@ -403,9 +403,9 @@ of the fundamental frequency <span class="cite">Griffin &amp; Lim 1988, §II</sp
 </figure>
 <!-- end diagram -->
 
-- **See it in action:** [Figure 24](09-quantization.md#fig-envelope) shows
+- **See it in action:** [Figure 27](09-quantization.md#fig-envelope) shows
   measured spectral envelopes over time.
-  [Figure 25](09-quantization.md#fig-envelope-blocks) shows the envelope compressed
+  [Figure 28](09-quantization.md#fig-envelope-blocks) shows the envelope compressed
   with DCT blocks.
 
 ### Phase {#phase}
@@ -429,8 +429,8 @@ transmitter and regenerate continuous phase locally at the receiver
 <!-- end math -->
 
 - **See it in action:** [Figure 3](01-why-sinusoids.md#fig-three-numbers) shows the
-  three numbers of a sinusoid. [Figure 29](11-synthesis.md#fig-harmonic-sum) and
-  [Figure 30](11-synthesis.md#fig-frame-boundary) show phase regeneration and
+  three numbers of a sinusoid. [Figure 32](11-synthesis.md#fig-harmonic-sum) and
+  [Figure 33](11-synthesis.md#fig-frame-boundary) show phase regeneration and
   frame-boundary stitching.
 
 ---
@@ -523,7 +523,7 @@ adjacent 160-sample frames by 95 samples <span class="cite">US 5,701,390</span>.
 
 - **See it in action:** [Figure 18](03-windows-and-frames.md#fig-tradeoff)
   shows the time-versus-frequency tradeoff in block length.
-  [Figure 21](08-analysis.md#fig-frames) shows overlapping 255-sample windows
+  [Figure 24](08-analysis.md#fig-frames) shows overlapping 255-sample windows
   across 160-sample frames.
 
 ### Multi-Band Excitation (MBE, IMBE, AMBE, AMBE+2) {#multi-band-excitation-mbe-imbe-ambe-ambe2}
@@ -534,9 +534,9 @@ divides the audio spectrum into multiple frequency bands[^bands] and assigns eac
 [voiced/unvoiced](#voiced-and-unvoiced-speech) decision
 <span class="cite">Griffin &amp; Lim 1988, §II; US 5,754,974</span>.
 
-- **See it in action:** [Figure 20](07-multi-band-excitation.md#fig-voicing)
+- **See it in action:** [Figure 23](07-multi-band-excitation.md#fig-voicing)
   compares eight-band voicing with single-switch voicing.
-  [Figure 31](11-synthesis.md#fig-synth) shows the decoder combining the
+  [Figure 34](11-synthesis.md#fig-synth) shows the decoder combining the
   voiced oscillator bank and the shaped-noise synthesizer.
 
 ### Analysis-by-synthesis {#analysis-by-synthesis}
@@ -548,7 +548,7 @@ computes the spectrum that the receiver's synthesizer would produce. It then
 chooses the parameters that minimize the squared error against the actual
 microphone spectrum <span class="cite">Griffin &amp; Lim 1988, §III</span>.
 
-- **See it in action:** [Figure 22](08-analysis.md#fig-pitch-search) shows the
+- **See it in action:** [Figure 25](08-analysis.md#fig-pitch-search) shows the
   encoder scoring candidate pitch periods across harmonic multiples.
 
 ### Prediction Residual Block Average (PRBA) and DCT {#prediction-residual-block-average-prba-and-dct}
@@ -562,7 +562,7 @@ Transform (DCT)** to each block. It then collects the DC averages of the 6
 blocks into the **Prediction Residual Block Average (PRBA)** vector to
 represent overall spectral tilt <span class="cite">US 5,630,011; US 5,870,405</span>.
 
-- **See it in action:** [Figure 25](09-quantization.md#fig-envelope-blocks) lets you
+- **See it in action:** [Figure 28](09-quantization.md#fig-envelope-blocks) lets you
   rebuild a 28-harmonic envelope from 1 up to all of the DCT coefficients
   per block.
 
@@ -573,7 +573,7 @@ lookup table of candidate vectors and transmitting the single integer index of
 the closest entry <span class="cite">US 5,630,011; US 5,870,405</span>. That
 table is called a **codebook**.
 
-- **See it in action:** [Figure 23](09-quantization.md#fig-vq-space) compares a
+- **See it in action:** [Figure 26](09-quantization.md#fig-vq-space) compares a
   scalar grid with a trained vector codebook in 2D and 3D.
 
 ---
@@ -624,7 +624,7 @@ shows up as a fuzzy patch high in the band
 <span class="cite">Rabiner &amp; Schafer 1978</span>.
 
 - **See it in action:** [Figure 7](01-why-sinusoids.md#fig-utterance-spectra) stacks
-  the spectra of one sentence in 3D. [Figure 32](12-listen.md#fig-listen-terrain)
+  the spectra of one sentence in 3D. [Figure 35](12-listen.md#fig-listen-terrain)
   shows the original and decoded spectrograms side by side.
 
 ### Autocorrelation {#autocorrelation}
@@ -645,7 +645,7 @@ That's why pitch searches use it. The delay where the peak lands is the
 </figure>
 <!-- end diagram -->
 
-- **See it in action:** [Figure 22](08-analysis.md#fig-pitch-search) shows the
+- **See it in action:** [Figure 25](08-analysis.md#fig-pitch-search) shows the
   encoder scoring every candidate period.
 
 ### Pitch track and octave errors {#pitch-track-and-octave-errors}
@@ -659,7 +659,7 @@ error**. The encoder picks a period twice as long as the true one, which
 drops the decoded voice by an octave <span class="cite">Griffin &amp; Lim 1988, §III-A</span>. [Chapter 8](08-analysis.md) shows how the
 encoder guards against it.
 
-- **See it in action:** In [Figure 22](08-analysis.md#fig-pitch-search), switch to
+- **See it in action:** In [Figure 25](08-analysis.md#fig-pitch-search), switch to
   *Whole clip* to follow the pitch track.
 
 ### Pitch marker {#pitch-marker}
@@ -691,8 +691,8 @@ numbers at once.
 </figure>
 <!-- end diagram -->
 
-- **See it in action:** [Figure 23](09-quantization.md#fig-vq-space) and
-  [Figure 24](09-quantization.md#fig-envelope).
+- **See it in action:** [Figure 26](09-quantization.md#fig-vq-space) and
+  [Figure 27](09-quantization.md#fig-envelope).
 
 ### Codec and vocoder {#codec-and-vocoder}
 
@@ -728,8 +728,8 @@ anything. D-STAR spends 24 of every 72 bits on it, leaving 48 for the voice
 protect only the most important voice bits, using
 [Golay and Hamming codes](#unequal-error-protection-uep-golay-and-hamming).
 
-- **See it in action:** [Figure 26](10-the-dstar-frame.md#fig-frame-path) and
-  [Figure 28](10-the-dstar-frame.md#fig-fec-protection).
+- **See it in action:** [Figure 29](10-the-dstar-frame.md#fig-frame-path) and
+  [Figure 31](10-the-dstar-frame.md#fig-fec-protection).
 
 ### Unequal Error Protection (UEP), Golay, and Hamming {#unequal-error-protection-uep-golay-and-hamming}
 
@@ -742,7 +742,7 @@ Middle-priority vectors get [15, 11] **Hamming codes**, which correct 1 bit
 error each. The finest spectral detail bits go unprotected
 <span class="cite">US 5,870,405</span>.
 
-- **See it in action:** [Figure 28](10-the-dstar-frame.md#fig-fec-protection) shows
+- **See it in action:** [Figure 31](10-the-dstar-frame.md#fig-fec-protection) shows
   the Golay and Hamming error curves, <i>u</i><sub>0</sub> scrambling, and
   burst interleaving.
 
@@ -753,7 +753,7 @@ transmitted frame[^interleave-gap] so a multi-bit RF
 fade damages at most 1 bit in any single codeword
 <span class="cite">US 5,870,405</span>.
 
-- **See it in action:** [Figure 28](10-the-dstar-frame.md#fig-fec-protection).
+- **See it in action:** [Figure 31](10-the-dstar-frame.md#fig-fec-protection).
 
 ### Superframe and data slot {#superframe}
 
@@ -762,8 +762,8 @@ data slot (1,200 bit/s), forming a 96-bit frame (4,800 bit/s). Every 21st data
 slot carries a fixed 24-bit sync pattern, grouping 21 frames into a 420 ms
 **superframe** <span class="cite">JARL D-STAR spec §2.1.2(2)</span>.
 
-- **See it in action:** [Figure 26](10-the-dstar-frame.md#fig-frame-path) and
-  [Figure 27](10-the-dstar-frame.md#fig-bits).
+- **See it in action:** [Figure 29](10-the-dstar-frame.md#fig-frame-path) and
+  [Figure 30](10-the-dstar-frame.md#fig-bits).
 
 ### GMSK and 4FSK {#gmsk-and-4fsk}
 
